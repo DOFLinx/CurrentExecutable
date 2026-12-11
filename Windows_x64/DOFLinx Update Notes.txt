@@ -1,10 +1,39 @@
+10.12 11/12/26
+- DOFLinxKeys.exe (V3.1) to allow for inter-key delay
+- New, add two optional parameters in DOFLinx.INI to control keyboard injection timing for Pinball FX, Midnight and Classic
+  KEYBOARD_PRESS_TIME= the number of milliseconds to "hold" the key down for, default is 10mS, between 0 and 999
+  KEYBOARD_NEXT_DELAY= the number of milliseconds inbetween keys, default is 10mS, between 0 and 999
+- Add, new optional parameters for setting any of the 7 volume levels in PinBall FX
+  in DOFLinx.INI set the default for a table without a specific volume setting
+  FX_VOLUME_DEFAULT=v1,v2,v3,v,4,v5,v6,v7 - v1-v7 are the seven volumes, valid volumes are 0 to 10 with the special volume of -1 meaning make no change to that volume, so
+  FX_VOLUME_DEFAULT=7,-1,-1,-1,-1,-1,-1 will set the master volume to 7 and leave all other volumes untouched
+  FX_VOLUME_PINMUSIC_DEFAULT=v1,v2,v3,v,4,v5,v6,v7 - v1-v7 are the seven volumes, valid volumes are 0 to 10 with the special volume of -1 meaning make no change to that volume, so
+  FX_VOLUME_PINMUSIC_DEFAULT=-1,-1,7,5,-1,-1,-1 will set the table music volume to 7 and the menu music volume to 5 and change no other volumes.  THis is used when you are using PinMusic and have DOFLinx setting the volume per table that has a PinMusic configuration
+  In each FX file you can use the commands below to set the 7 volume levels for that table.  Obviously one is for use with PinMusic, the other if you want to set a table volume at any other time.
+  FX_VOLUME= and FX_VOLUME_PINMUSIC=
+- New, Add SSF to all FX3 files
+- New, Add support for Pinball FX Williams Volume 11 tables, Elektra, Jack-Bot and Radical!
+  A big thanks to BMajor for the assistance with the new active back glasses.  I suppose it saves him having to fix my shitty attempts later :-)
+- Update support for PinMusic to version 0.9.0
+- New, Add basic checking and copying of DOFLinxTrigger.dll for FX, Midnight (and old M location) and IMP if missing or older version
+
+10.11 4/12/26
+- New, introduce the ability to set any of the seven volume parameters in Pinball FX per table
+- Update DOFLinx keys to have more functionality and be threaded (V3), , so be sure to replace this file when upgrading
+- New, add version checking of DOFLinxKeys.exe
+- Improve version checking of PinMusic
+- More functions moved to DOFLinxCommon.dll / so (v4), so be sure to replace this file when upgrading
+- Fix, in FX and LINX do not allow a trigger name already set as an alias to be over ridden and redefined
+- Fix flippers in Pinball FX BTTF
+- Hold any message processing that comes in on the DOFLinx pipe until a couple of seconds after startup to avoid messages being processed before DOFLinx has fully started
+- Fix, where one device command could be missed from loading for FX when NIGHT_MODE is turned on.
 
 10.10 20/11/26
 - New, Add integration with PinMusic by BMajor
   Start PinMusic when the PATH_PINMUSIC= parameter is set to the PinMusic folder
   Forward FX, Midnight and IMP triggers to PinMusic
   Add new FF_PINMUSIC action command that can be used in [COMMANDS] and [STARTUP] of FX and Linx files
-- New, Add more functions to DOFLinxCommon.dll /so (v3) , be sure to replace this file when upgrading
+- New, Add more functions to DOFLinxCommon.dll / so (v3) , be sure to replace this file when upgrading
 - Fix, error that logged unnecessarily when shutting down if DOFLinxKeys had stopped
 - New, add support for Pixelcade HDMI connected displays
 
