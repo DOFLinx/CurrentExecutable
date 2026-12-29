@@ -1,3 +1,16 @@
+10.15
+- Resolve Mame link issue causing Missile Command to crash, with thanks to @ejvfx
+- New doflinx Mame plugin, version 6. Ensure you copy this to your Mame folder plugins\doflinx
+
+
+10.14 27/12/26
+- Improve the checking of DLTrigger.dll versions and make it a background task at startup
+- Fix a startup crash when using PinMusic and its not in 'Forward Feed' mode
+- Update to the MAME DOFLinx plugin to version 5.  Used with MAME >= 0.290 it removes the need for DOFLinx having any dependency on MAME's 'output network' and gets everything needed from the plugin
+
+10.13 12/12/26
+- Fix error reading some MAME files.
+
 10.12 11/12/26
 - DOFLinxKeys.exe (V3.1) to allow for inter-key delay
 - New, add two optional parameters in DOFLinx.INI to control keyboard injection timing for Pinball FX, Midnight and Classic
